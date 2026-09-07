@@ -949,6 +949,49 @@ fbq('track', 'PageView');
   .program-comparison td:first-child{font-size:.57rem}
 }
 </style>
+<style id="career-finder-mobile-results-fix">
+/* Career Finder: stack result cards on phones so there is no horizontal scrolling. */
+@media (max-width: 620px){
+  .career-finder-results{
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
+  }
+  .finder-results-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) !important;
+    width:100%;
+    max-width:100%;
+    gap:12px;
+  }
+  .finder-result{
+    width:100%;
+    min-width:0;
+    max-width:100%;
+  }
+  .finder-result-top{
+    min-width:0;
+  }
+  .finder-result-top strong{
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+  .finder-result-top>span{
+    flex:none;
+  }
+  .finder-skill-row{
+    max-width:100%;
+  }
+  .finder-result-footer{
+    min-width:0;
+    flex-wrap:wrap;
+  }
+  .finder-result-footer>span{
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+}
+</style>
 </head>
 <body>
 <header class="site">
