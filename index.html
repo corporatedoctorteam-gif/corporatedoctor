@@ -613,6 +613,31 @@ fbq('track', 'PageView');
 .finder-trust span{background:#F8FBFF;}
 .finder-result.top-match{background:linear-gradient(180deg,#F7FBFF 0%,#F2F7FD 100%);}
 </style>
+<style id="career-finder-lead-upgrade">
+  .career-finder-copy h2{max-width:18ch}
+  .finder-lead-copy{margin-top:12px}
+  .finder-mini-note{margin-top:16px;padding:12px 14px;border-left:3px solid var(--sky-deep);background:#F7FBFF;color:var(--ink-soft);font-size:.75rem;line-height:1.5;border-radius:0 10px 10px 0;max-width:48ch}
+  .career-finder-form{align-content:start}
+  .finder-form-section{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:18px;border:1px solid #E6ECF3;border-radius:15px;background:#FBFCFE}
+  .finder-form-section+.finder-form-section{margin-top:1px}
+  .finder-form-heading{grid-column:1/-1;font-family:'Fraunces',serif;font-size:1.12rem;font-weight:600;color:var(--ink);margin-bottom:1px}
+  .career-finder-form label{display:flex;flex-direction:column;gap:0}
+  .career-finder-form input{display:block;width:100%;margin-top:6px;min-height:46px;border:1px solid var(--border);border-radius:10px;padding:0 12px;background:#fff;font:inherit;color:var(--ink);outline:none}
+  .career-finder-form input:focus{border-color:var(--navy);box-shadow:0 0 0 4px rgba(0,86,210,.08)}
+  .finder-field-full{grid-column:1/-1}
+  .finder-consent{grid-column:1/-1;color:#7D8B97;font-size:.68rem;line-height:1.45;margin-top:2px}
+  .finder-submit-btn{grid-column:1/-1;width:100%;text-align:center}
+  .finder-note{grid-column:1/-1;text-align:center;margin:0;color:#7D8B97;font-size:.68rem}
+  .finder-verified-pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#177245;background:#EAF8F1;border:1px solid #CBECDC;border-radius:999px;padding:6px 9px;font-size:.68rem;font-weight:800}
+  .finder-results-grid{grid-template-columns:repeat(3,1fr)}
+  .finder-result-intro{max-width:72ch}
+  @media(max-width:620px){
+    .finder-form-section{grid-template-columns:1fr;padding:15px}
+    .finder-form-heading,.finder-field-full{grid-column:auto}
+    .finder-consent,.finder-submit-btn,.finder-note{grid-column:auto}
+    .career-finder-copy h2{max-width:none}
+  }
+</style>
 <style>
 .job-view-link{background:var(--navy);color:#fff;padding:9px 18px;border-radius:100px;font-weight:700;font-size:.8rem;transition:.15s ease;display:inline-flex;align-items:center;justify-content:center}
 .job-view-link:hover{background:var(--coral)}
@@ -960,68 +985,110 @@ fbq('track', 'PageView');
 </div></section><section class="career-finder-section" id="career-finder">
 <div class="wrap">
 <div class="career-finder-card">
-<div class="career-finder-copy">
-<span class="section-tag">Career Finder</span>
-<h2>Not sure which non-clinical career is right for you?</h2>
-
-<div class="finder-trust"><span>✓ Free</span><span>✓ 2 minutes</span><span>✓ Built for healthcare graduates</span></div>
-</div>
-<form class="career-finder-form" id="careerFinderForm">
-<label>What's your qualification?
-          <select name="qualification" required="">
-<option value="">Select qualification</option>
-<option>MBBS</option><option>BDS</option><option>AYUSH</option>
-<option>BPT</option><option>Nursing</option><option>Pharmacy</option><option>Biotechnology</option><option>Life Sciences</option>
-</select>
-</label>
-<label>Experience
-          <select name="experience" required="">
-<option value="">Select experience</option>
-<option>Fresher</option><option>0–2 years</option><option>2–5 years</option><option>5+ years</option>
-</select>
-</label>
-<label>What interests you most?
-          <select name="interest" required="">
-<option value="">Choose one</option>
-<option value="science">Science &amp; medicine</option>
-<option value="research">Research &amp; clinical studies</option>
-<option value="writing">Writing &amp; communication</option>
-<option value="business">Business &amp; strategy</option>
-<option value="technology">Technology &amp; digital health</option>
-<option value="data">Data &amp; analytics</option>
-</select>
-</label>
-<label>Preferred work style
-          <select name="workStyle" required="">
-<option value="">Choose one</option>
-<option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="office">Office</option><option value="flexible">Open to any</option>
-</select>
-</label>
-<label>What do you want right now?
-          <select name="goal" required="">
-<option value="">Choose one</option>
-<option value="explore">Explore career options</option>
-<option value="jobs">Find jobs</option>
-<option value="skills">Become job-ready</option>
-<option value="switch">Switch from clinical practice</option>
-</select>
-</label>
-<button class="btn-primary" type="submit">Show My Career Matches →</button>
-
-<div class="career-roadmap-lead">
-  <div class="career-roadmap-lead-copy">
-    <strong>Download Free Non-Clinical Career Roadmaps 2026</strong>
-    <span>MBBS, AYUSH, BDS, Physiotherapy, Pharmacy, Nursing &amp; Life Sciences — explore practical career paths beyond the clinic.</span>
+  <div class="career-finder-copy">
+    <span class="section-tag">FREE CAREER FINDER</span>
+    <h2>Find the non-clinical career paths that fit you.</h2>
+    <p class="finder-lead-copy">Answer a few simple questions and get a personalised starting point based on your qualification, experience, interests and work preferences.</p>
+    <div class="finder-trust"><span>✓ Free</span><span>✓ Less than 2 minutes</span><span>✓ Built for healthcare graduates</span></div>
+    <div class="finder-mini-note">Your email is verified with a one-time code so we can send you relevant career paths and job opportunities.</div>
   </div>
-  <a href="https://academy.corporatedoctor.in/products"
-     target="_blank"
-     rel="noopener noreferrer"
-     id="careerRoadmapDownloadLink"
-     data-track="career_roadmap_click">Get the Free Roadmaps →</a>
-</div>
 
-</form>
-<div class="career-finder-results" hidden="" id="careerFinderResults"></div>
+  <form class="career-finder-form" id="careerFinderForm">
+    <div class="finder-form-section">
+      <div class="finder-form-heading">First, tell us about yourself</div>
+
+      <label>Full name *
+        <input name="name" type="text" required autocomplete="name" placeholder="e.g. Dr. Priya Sharma">
+      </label>
+
+      <label>Phone / WhatsApp *
+        <input name="phone" type="tel" required autocomplete="tel" inputmode="numeric" placeholder="98765 43210" maxlength="15">
+      </label>
+
+      <label class="finder-field-full">Email *
+        <input name="email" type="email" required autocomplete="email" placeholder="you@email.com">
+      </label>
+    </div>
+
+    <div class="finder-form-section">
+      <div class="finder-form-heading">Now, help us understand your career direction</div>
+
+      <label>Qualification *
+        <select name="qualification" required>
+          <option value="">Select your qualification</option>
+          <option value="MBBS">Doctor — MBBS</option>
+          <option value="AYUSH">Doctor — AYUSH</option>
+          <option value="BDS">Dentist</option>
+          <option value="BPT">Physiotherapy</option>
+          <option value="Nursing">Nursing</option>
+          <option value="Pharmacy">Pharmacy</option>
+          <option value="Life Sciences">Life Sciences</option>
+          <option value="Allied Health Sciences">Allied Health Sciences</option>
+        </select>
+      </label>
+
+      <label>Clinical experience *
+        <select name="clinicalExperience" required>
+          <option value="">Select experience</option>
+          <option value="Fresher">No clinical experience / Fresher</option>
+          <option value="0–2 years">0–2 years</option>
+          <option value="2–5 years">2–5 years</option>
+          <option value="5+ years">5+ years</option>
+        </select>
+      </label>
+
+      <label>Non-clinical experience *
+        <select name="nonClinicalExperience" required>
+          <option value="">Select experience</option>
+          <option value="Fresher">No non-clinical experience</option>
+          <option value="0–2 years">0–2 years</option>
+          <option value="2–5 years">2–5 years</option>
+          <option value="5+ years">5+ years</option>
+        </select>
+      </label>
+
+      <label>What interests you most? *
+        <select name="interest" required>
+          <option value="">Choose one</option>
+          <option value="science">Science & medicine</option>
+          <option value="research">Research & clinical studies</option>
+          <option value="writing">Writing & communication</option>
+          <option value="business">Business & strategy</option>
+          <option value="technology">Technology & digital health</option>
+          <option value="data">Data & analytics</option>
+        </select>
+      </label>
+
+      <label>Preferred work style *
+        <select name="workStyle" required>
+          <option value="">Choose one</option>
+          <option value="remote">Remote</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="office">Office</option>
+          <option value="flexible">Open to any</option>
+        </select>
+      </label>
+
+      <label>What do you want right now? *
+        <select name="goal" required>
+          <option value="">Choose one</option>
+          <option value="explore">Explore career options</option>
+          <option value="jobs">Find relevant jobs</option>
+          <option value="skills">Become job-ready</option>
+          <option value="switch">Switch from clinical practice</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="finder-consent">
+      By continuing, you agree that Corporate Doctor may use the details you provide to share your personalised career paths and relevant job opportunities. You can opt out at any time.
+    </div>
+
+    <button class="btn-primary finder-submit-btn" type="submit">Get My Career Matches →</button>
+    <p class="finder-note">Free · Takes less than 2 minutes · Email verification required</p>
+  </form>
+
+  <div class="career-finder-results" hidden id="careerFinderResults"></div>
 </div>
 </div>
 </section><!-- Each vacancy links to a unique, crawlable job.html?id=... URL. The individual job page emits JobPosting JSON-LD after loading the vacancy. -->
@@ -1887,10 +1954,27 @@ function openAuthModal(action){
   const heading = stepDetails.querySelector('h4');
   const sub = stepDetails.querySelector('.modal-sub');
   const isAccountAction = action && (action.type === 'unlock' || action.type === 'apply' || action.type === 'alerts' || action.type === 'career_finder');
-  heading.textContent = isAccountAction ? 'Create your free account' : 'Log in to continue';
-  sub.textContent = isAccountAction
-    ? 'Free account. No password required. We’ll email you a 6-digit code. You’ll stay signed in on this device. We’ll use your phone / WhatsApp to contact you about relevant opportunities.'
-    : 'We’ll email you a 6-digit code. Quick, free, no password to remember.';
+  const isCareerFinder = action && action.type === 'career_finder';
+  heading.textContent = isCareerFinder ? 'Verify your email to see your career matches' : (isAccountAction ? 'Create your free account' : 'Log in to continue');
+  sub.textContent = isCareerFinder
+    ? 'We’ll send a 6-digit code to the email you entered. This takes a few seconds and helps us keep your career profile accurate.'
+    : (isAccountAction
+      ? 'Free account. No password required. We’ll email you a 6-digit code. You’ll stay signed in on this device. We’ll use your phone / WhatsApp to contact you about relevant opportunities.'
+      : 'We’ll email you a 6-digit code. Quick, free, no password to remember.');
+
+  if (isCareerFinder && window._pendingCareerFinder){
+    const profile = window._pendingCareerFinder;
+    nameInput.value = profile.name || '';
+    phoneInput.value = String(profile.phone || '').replace(/^\+91/, '');
+    emailInput.value = profile.email || '';
+    nameInput.readOnly = true;
+    phoneInput.readOnly = true;
+    emailInput.readOnly = true;
+  } else {
+    nameInput.readOnly = false;
+    phoneInput.readOnly = false;
+    emailInput.readOnly = false;
+  }
 
   authOverlay.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -1898,6 +1982,9 @@ function openAuthModal(action){
 }
 
 function closeAuthModal(){
+  nameInput.readOnly = false;
+  phoneInput.readOnly = false;
+  emailInput.readOnly = false;
   authOverlay.classList.remove('open');
   document.body.style.overflow = '';
   if (authReturnFocus && typeof authReturnFocus.focus === 'function'){
@@ -2094,25 +2181,46 @@ async function verifyLoginOtp(){
 
     if (window._pendingProfile){
       const profile = window._pendingProfile;
+      const normalizedProfile = {
+        full_name: String(profile.name || '').trim(),
+        phone: String(profile.phone || '').trim(),
+        email: String(profile.email || '').trim().toLowerCase()
+      };
+
+      /* Keep the complete verified contact identity in Supabase Auth metadata. */
       try {
-        await sb.auth.updateUser({ data: { full_name: profile.name, phone: profile.phone } });
+        const { error: metadataError } = await sb.auth.updateUser({
+          data: {
+            full_name: normalizedProfile.full_name,
+            phone: normalizedProfile.phone,
+            email_contact: normalizedProfile.email
+          }
+        });
+        if (metadataError) throw metadataError;
       } catch (metadataError) {
         console.error('Auth metadata save failed:', metadataError);
+        throw new Error('Your OTP was verified, but we could not save your profile details. Please try again.');
       }
-      localStorage.setItem('cd_profile_first_name', profile.name.trim().split(/\s+/)[0] || '');
-      localStorage.setItem('cd_profile_phone', profile.phone);
+
+      localStorage.setItem('cd_profile_first_name', normalizedProfile.full_name.split(/\s+/)[0] || '');
+      localStorage.setItem('cd_profile_phone', normalizedProfile.phone);
 
       const { error: profileError } = await sb.from('profiles').upsert({
         id: currentUser.id,
-        full_name: profile.name,
-        phone: profile.phone,
-        email: profile.email
+        full_name: normalizedProfile.full_name,
+        phone: normalizedProfile.phone,
+        email: normalizedProfile.email
       }, { onConflict: 'id' });
 
       if (profileError){
-        console.error('Profile save failed:', profileError);
-        // Login remains valid; a Supabase RLS/schema error must be fixed server-side.
+        console.warn('Structured profiles save failed; Auth metadata remains the source of truth:', profileError);
       }
+    }
+
+    const completedAction = pendingAction;
+    if (completedAction && completedAction.type === 'career_finder' && window._pendingCareerFinder && typeof window.cdProcessCareerFinder === 'function'){
+      await window.cdProcessCareerFinder(window._pendingCareerFinder, currentUser);
+      window._pendingCareerFinder = null;
     }
 
     closeAuthModal();
@@ -2375,17 +2483,16 @@ sb.auth.onAuthStateChange((event, session) => {
 
 </script>
 <script>
-/* ===== Career Finder: real scoring against the 12 Corporate Doctor career profiles ===== */
+/* ===== Career Finder: lead capture + scoring against the Corporate Doctor career profiles ===== */
 (function(){
-  
-const careerRoadmapDownloadLink = document.getElementById('careerRoadmapDownloadLink');
-if (careerRoadmapDownloadLink){
-  careerRoadmapDownloadLink.addEventListener('click', () => {
-    if (typeof window.cdTrack === 'function'){
-      window.cdTrack('career_roadmap_click', { location:'career_finder' });
-    }
-  });
-}
+  const careerRoadmapDownloadLink = document.getElementById('careerRoadmapDownloadLink');
+  if (careerRoadmapDownloadLink){
+    careerRoadmapDownloadLink.addEventListener('click', () => {
+      if (typeof window.cdTrack === 'function'){
+        window.cdTrack('career_roadmap_click', { location:'career_finder' });
+      }
+    });
+  }
 
   const finder = document.getElementById('careerFinderForm');
   const results = document.getElementById('careerFinderResults');
@@ -2406,9 +2513,11 @@ if (careerRoadmapDownloadLink){
     {name:'Medical Information', category:'Medical Information', fits:['MBBS','BDS','AYUSH','Pharmacy','Life Sciences','Nursing'], interests:['science','writing','research'], work:['remote','hybrid','office','flexible'], goals:['explore','jobs','skills','switch'], exp:['Fresher','0–2 years','2–5 years','5+ years'], skills:['Medical literature','Evidence evaluation','Scientific communication'], copy:'Evidence-based medical information and scientific communication.'}
   ];
 
+
   function escapeHtml(value){
     return String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
   }
+
   function scoreCareer(c, data){
     const weights = { qualification:40, interest:30, workStyle:15, goal:10, experience:5 };
     let score = 0;
@@ -2416,59 +2525,234 @@ if (careerRoadmapDownloadLink){
     if (c.interests.includes(data.interest)) score += weights.interest;
     if (c.work.includes(data.workStyle)) score += weights.workStyle;
     if (c.goals.includes(data.goal)) score += weights.goal;
-    if (c.exp.includes(data.experience)) score += weights.experience;
+
+    /* Clinical experience is the experience dimension used by the existing matcher.
+       Prefer the supplied clinical experience, while retaining compatibility with the
+       original five-answer scoring model. */
+    const experience = data.clinicalExperience || data.experience || '';
+    if (c.exp.includes(experience)) score += weights.experience;
+
     const match = Math.round(score);
     return { ...c, score, match };
   }
+
   function matchLabel(match){
     if(match>=80) return 'Strong match';
     if(match>=60) return 'Good match';
     return 'Worth exploring';
   }
-  function showFinder(){
+
+  function showFinder(updateHash = true){
     const el=document.getElementById('career-finder');
-    if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>el.querySelector('select')?.focus(),450); }
+    if(el){
+      if(updateHash && location.hash !== '#career-finder'){
+        history.replaceState(null,'',location.pathname + location.search + '#career-finder');
+      }
+      el.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(()=>el.querySelector('input, select')?.focus(),450);
+    }
   }
-  openButtons.forEach(b=>b.addEventListener('click',showFinder));
+  openButtons.forEach(b=>b.addEventListener('click',()=>showFinder(true)));
+
+  /* A direct share link such as corporatedoctor.in/#career-finder opens the finder. */
+  if (location.hash === '#career-finder'){
+    window.setTimeout(()=>showFinder(false),150);
+  }
+
+  function renderCareerFinderResults(data, user){
+    const scored=careerProfiles
+      .map(c=>scoreCareer(c,data))
+      .sort((a,b)=>b.score-a.score || b.match-a.match)
+      .slice(0,3);
+
+    const top=scored[0];
+
+    window.cdTrack('career_finder_complete', {
+      qualification:data.qualification,
+      clinical_experience:data.clinicalExperience,
+      non_clinical_experience:data.nonClinicalExperience,
+      interest:data.interest,
+      work_style:data.workStyle,
+      goal:data.goal,
+      top_match:top?.name || ''
+    });
+
+    const storedAnswers = {...data};
+    delete storedAnswers.name;
+    delete storedAnswers.phone;
+    delete storedAnswers.email;
+
+    localStorage.setItem('cd_career_finder',JSON.stringify({
+      answers:storedAnswers,
+      results:scored.map(x=>x.name),
+      timestamp:new Date().toISOString()
+    }));
+
+    results.hidden=false;
+    results.innerHTML=`
+      <div class="finder-result-heading">
+        <span class="section-tag">YOUR CAREER MATCH</span>
+        <h3>Your career match is ready.</h3>
+        <p class="finder-result-intro">Based on your answers, we’ve identified healthcare career paths that may suit your profile. These are starting points to help you decide what to explore next.</p>
+        <span class="finder-verified-pill">✓ Email verified · Personalised to your profile</span>
+      </div>
+      <div class="finder-results-grid">
+        ${scored.map((c,i)=>`<article class="finder-result ${i===0?'top-match':''}">
+          ${i===0?'<span class="finder-best">Best match</span>':''}
+          <div class="finder-result-top"><strong>${escapeHtml(c.name)}</strong><span>${escapeHtml(matchLabel(c.match))}</span></div>
+          <p>${escapeHtml(c.copy)}</p>
+          <div class="finder-skill-row">${c.skills.map(skill=>`<span>${escapeHtml(skill)}</span>`).join('')}</div>
+          <button type="button" class="finder-job-link" data-career-filter="${escapeHtml(c.category)}">See matching jobs →</button>
+        </article>`).join('')}
+      </div>
+      <div class="finder-result-footer">
+        <span><strong>${escapeHtml(top.name)}</strong> is your strongest starting point based on the information you provided.</span>
+        <button type="button" class="btn-secondary finder-reset" id="finderResetBtn">Retake finder</button>
+      </div>`;
+
+    results.querySelectorAll('[data-career-filter]').forEach(button=>button.addEventListener('click',()=>{
+      const value=button.dataset.careerFilter || '';
+      const select=document.getElementById('cdJobCategoryFilter');
+      if(select){ select.value=value; jobSearchState.category=value; lastJobRenderSignature=''; renderJobs(); }
+      document.getElementById('find-jobs')?.scrollIntoView({behavior:'smooth',block:'start'});
+    }));
+
+    document.getElementById('finderResetBtn')?.addEventListener('click',()=>{
+      finder.reset();
+      results.hidden=true;
+      window._pendingCareerFinder=null;
+      finder.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(()=>finder.querySelector('input')?.focus(),300);
+    });
+
+    results.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+
+  /* Called by the existing Supabase OTP flow after the user's email is verified. */
+  window.cdProcessCareerFinder = async function(data, user){
+    const careerProfile = {
+      name: String(data?.name || '').trim(),
+      phone: String(data?.phone || '').trim(),
+      email: String(data?.email || '').trim().toLowerCase(),
+      qualification: String(data?.qualification || '').trim(),
+      clinical_experience: String(data?.clinicalExperience || '').trim(),
+      non_clinical_experience: String(data?.nonClinicalExperience || '').trim(),
+      interest: String(data?.interest || '').trim(),
+      work_style: String(data?.workStyle || '').trim(),
+      goal: String(data?.goal || '').trim(),
+      completed_at: new Date().toISOString()
+    };
+
+    /* Persist EVERY Career Finder field in Supabase Auth metadata after OTP verification. */
+    if (user){
+      const {error} = await sb.auth.updateUser({
+        data:{
+          full_name: careerProfile.name,
+          phone: careerProfile.phone,
+          email_contact: careerProfile.email,
+          career_finder: careerProfile
+        }
+      });
+      if (error){
+        console.error('Career Finder profile save failed:', error);
+        throw new Error('Your career matches are ready, but we could not save your Career Finder profile. Please try again.');
+      }
+
+      const {error: profileError} = await sb.from('profiles').upsert({
+        id: user.id,
+        full_name: careerProfile.name,
+        phone: careerProfile.phone,
+        email: careerProfile.email
+      }, {onConflict:'id'});
+      if (profileError){
+        console.warn('Structured profiles save failed; complete Career Finder data is retained in Auth metadata:', profileError);
+      }
+
+      /*
+        Structured Career Finder lead record for CRM / business follow-up.
+        IMPORTANT: this is deliberately non-blocking. If the table is not yet
+        created, or its RLS policy is temporarily unavailable, the existing
+        Auth-metadata save above still remains the source of truth and the
+        user can continue to see their results normally.
+      */
+      try {
+        const scored = careerProfiles
+          .map(c => scoreCareer(c, data))
+          .sort((a,b) => b.score-a.score || b.match-a.match);
+
+        const { error: finderLeadError } = await sb.from('career_finder_leads').insert({
+          user_id: user.id,
+          full_name: careerProfile.name,
+          email: careerProfile.email,
+          phone: careerProfile.phone,
+          qualification: careerProfile.qualification,
+          clinical_experience: careerProfile.clinical_experience,
+          non_clinical_experience: careerProfile.non_clinical_experience,
+          interest: careerProfile.interest,
+          work_style: careerProfile.work_style,
+          goal: careerProfile.goal,
+          recommended_career: scored[0]?.name || null,
+          second_match: scored[1]?.name || null,
+          third_match: scored[2]?.name || null,
+          top_match_score: Number.isFinite(scored[0]?.match) ? scored[0].match : null,
+          second_match_score: Number.isFinite(scored[1]?.match) ? scored[1].match : null,
+          third_match_score: Number.isFinite(scored[2]?.match) ? scored[2].match : null,
+          completed_at: careerProfile.completed_at,
+          source_page: window.location.href,
+          lead_status: 'new'
+        });
+
+        if (finderLeadError){
+          console.warn('Career Finder structured lead save failed; Auth metadata remains the source of truth:', finderLeadError);
+        }
+      } catch (finderLeadSaveError) {
+        console.warn('Career Finder structured lead save failed; existing Career Finder flow will continue:', finderLeadSaveError);
+      }
+    }
+
+    renderCareerFinderResults(data, user);
+  };
 
   if(finder){
     finder.addEventListener('submit',function(e){
       e.preventDefault();
-      const data=Object.fromEntries(new FormData(finder).entries());
-      const scored=careerProfiles.map(c=>scoreCareer(c,data)).sort((a,b)=>b.score-a.score || b.match-a.match).slice(0,3);
-      window.cdTrack('career_finder_complete', { qualification:data.qualification, interest:data.interest, work_style:data.workStyle, goal:data.goal, experience:data.experience, top_match:scored[0]?.name || '' });
-      localStorage.setItem('cd_career_finder',JSON.stringify({answers:data,results:scored.map(x=>x.name),timestamp:new Date().toISOString()}));
-      const top=scored[0];
-      results.hidden=false;
-      results.innerHTML=`
-        <div class="finder-result-heading">
-          <span class="section-tag">Your results</span>
-          <h3>Your top career matches</h3>
-          <p class="finder-result-intro">Your results are calculated from all five answers. Use them as a focused starting point, then explore the skills and live opportunities for each career.</p>
-        </div>
-        <div class="finder-results-grid">
-          ${scored.map((c,i)=>`<article class="finder-result ${i===0?'top-match':''}">
-            ${i===0?'<span class="finder-best">Best match</span>':''}
-            <div class="finder-result-top"><strong>${escapeHtml(c.name)}</strong><span>${escapeHtml(matchLabel(c.match))}</span></div>
-            <p>${escapeHtml(c.copy)}</p>
-            <div class="finder-skill-row">${c.skills.map(skill=>`<span>${escapeHtml(skill)}</span>`).join('')}</div>
-            <button type="button" class="finder-job-link" data-career-filter="${escapeHtml(c.category)}">See matching jobs →</button>
-          </article>`).join('')}
-        </div>
-        <div class="finder-result-footer">
-          <span>Based on your answers, <strong>${escapeHtml(top.name)}</strong> is your strongest starting point.</span>
-          <button type="button" class="btn-secondary finder-reset" id="finderResetBtn">Retake quiz</button>
-        </div>`;
 
-      results.querySelectorAll('[data-career-filter]').forEach(button=>button.addEventListener('click',()=>{
-        const value=button.dataset.careerFilter || '';
-        const select=document.getElementById('cdJobCategoryFilter');
-        if(select){ select.value=value; jobSearchState.category=value; renderJobs(); }
-        document.getElementById('find-jobs')?.scrollIntoView({behavior:'smooth',block:'start'});
-      }));
-      document.getElementById('finderResetBtn')?.addEventListener('click',()=>{
-        finder.reset(); results.hidden=true; finder.scrollIntoView({behavior:'smooth',block:'center'});
-      });
+      const data=Object.fromEntries(new FormData(finder).entries());
+      const phoneDigits=String(data.phone || '').replace(/\D/g,'');
+      const email=String(data.email || '').trim().toLowerCase();
+      const validPhone=/^[6-9]\d{9}$/.test(phoneDigits);
+      const validEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      if(!data.name?.trim() || !validPhone || !validEmail){
+        let message='Please enter your full name, a valid Indian phone / WhatsApp number, and a valid email address.';
+        if(!validPhone) message='Please enter a valid 10-digit Indian phone / WhatsApp number.';
+        if(!validEmail) message='Please enter a valid email address.';
+        const note=finder.querySelector('.finder-note');
+        if(note){ note.textContent=message; note.style.color='var(--coral-deep)'; }
+        return;
+      }
+
+      const note=finder.querySelector('.finder-note');
+      if(note){ note.textContent='Free · Takes less than 2 minutes · We’ll verify your email next'; note.style.color=''; }
+
+      data.name=String(data.name).trim();
+      data.phone='+91'+phoneDigits;
+      data.email=email;
+
+      window._pendingCareerFinder=data;
+
+      if(typeof window.cdTrack === 'function'){
+        window.cdTrack('career_finder_start', {
+          qualification:data.qualification,
+          interest:data.interest,
+          work_style:data.workStyle,
+          goal:data.goal
+        });
+      }
+
+      /* Reuse the site's existing OTP authentication rather than introducing
+         a second authentication system. */
+      openAuthModal({type:'career_finder'});
     });
   }
 })();
