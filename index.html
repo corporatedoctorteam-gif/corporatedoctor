@@ -992,6 +992,20 @@ fbq('track', 'PageView');
   }
 }
 </style>
+<style id="homepage-deep-link-support">
+  /* Canonical homepage deep links. Keeps the sticky header from covering the section heading. */
+  #founder,
+  #vacancies{
+    scroll-margin-top:92px;
+  }
+  .legacy-section-anchor{
+    display:block;
+    width:0;
+    height:0;
+    overflow:hidden;
+    scroll-margin-top:92px;
+  }
+</style>
 </head>
 <body>
 <header class="site">
@@ -1003,7 +1017,7 @@ fbq('track', 'PageView');
 <button aria-expanded="false" aria-label="Toggle menu" class="nav-toggle" id="navToggle">
 <span></span>
 </button>
-<nav class="links" id="navLinks"><a href="#employer-solutions" data-employer-nav="true">For Employers</a><a href="#career-finder">Find My Career</a><a href="#find-jobs">Jobs</a><a href="#career-programs">Courses</a><a href="#trust">About</a></nav>
+<nav class="links" id="navLinks"><a href="#employer-solutions" data-employer-nav="true">For Employers</a><a href="#career-finder">Find My Career</a><a href="#vacancies">Vacancies</a><a href="#career-programs">Courses</a><a href="#founder">Founder</a></nav>
 <div id="authArea"><button class="login-btn" id="navLoginBtn">Login</button></div>
 </div>
 </header>
@@ -1016,7 +1030,7 @@ fbq('track', 'PageView');
 
 <div class="hero-actions">
 <a class="btn-primary ext-link" id="heroCoursesBtn" href="https://academy.corporatedoctor.in/courses?utm_source=corporatedoctor.in&utm_medium=website&utm_campaign=platform_handoff&utm_content=hero_explore_courses" target="_blank" rel="noopener noreferrer" data-dest="skills" data-utm-content="hero_explore_courses">Explore Courses →</a>
-<a class="btn-secondary" href="#find-jobs">Browse Non-Clinical Jobs</a>
+<a class="btn-secondary" href="#vacancies">Browse Non-Clinical Jobs</a>
 </div>
 <div class="hero-proof">
 <strong>Built for Doctors (MBBS &amp; AYUSH), Dentists, Pharmacy, Physiotherapists, Nursing and Life Science Graduates.</strong>
@@ -1133,10 +1147,24 @@ fbq('track', 'PageView');
 
   <div class="career-finder-results" hidden id="careerFinderResults"></div>
 </div>
+
+<div class="career-roadmap-lead" aria-label="Free non-clinical career roadmaps">
+  <div class="career-roadmap-lead-copy">
+    <strong>Not sure which non-clinical career to explore?</strong>
+    <span>Get the free Non-Clinical Career Roadmaps and see the options available for healthcare graduates.</span>
+  </div>
+  <a id="careerRoadmapDownloadLink"
+     href="https://academy.corporatedoctor.in/products"
+     data-dest="paths"
+     data-utm-content="free_non_clinical_career_roadmaps"
+     rel="noopener noreferrer"
+     target="_blank">Download Free Non-Clinical Roadmaps →</a>
+</div>
 </div>
 </section><!-- Each vacancy links to a unique, crawlable job.html?id=... URL. The individual job page emits JobPosting JSON-LD after loading the vacancy. -->
-<section class="section" id="find-jobs">
+<section class="section" id="vacancies">
 <div class="wrap">
+<span id="find-jobs" class="legacy-section-anchor" aria-hidden="true"></span>
 <div class="section-head">
 <span class="section-tag">Current openings</span>
 <h2>Find your next non-clinical opportunity</h2>
@@ -1190,8 +1218,9 @@ fbq('track', 'PageView');
 <article class="how-step"><span class="how-number">04 · APPLY</span><h3>Find relevant opportunities</h3></article>
 </div>
 </div>
-</section><section class="trust-section" id="trust">
+</section><section class="trust-section" id="founder">
 <div class="wrap">
+<span id="trust" class="legacy-section-anchor" aria-hidden="true"></span>
 <div class="section-head" style="max-width:680px;">
 <span class="section-tag">Why trust Corporate Doctor?</span>
 <h2>Built by people who understand the healthcare career problem.</h2>
@@ -1409,7 +1438,7 @@ LinkedIn →</a>
 <div>
 <h5>For Candidates</h5>
 <ul>
-<li><a href="#find-jobs">Jobs</a></li>
+<li><a href="#vacancies">Vacancies</a></li>
 <li><a href="#career-finder">Find My Career</a></li>
 <li><a href="#career-programs">Career Programs</a></li>
 </ul>
@@ -1424,7 +1453,7 @@ LinkedIn →</a>
 <div>
 <h5>Company</h5>
 <ul>
-<li><a href="#trust">About</a></li>
+<li><a href="#founder">Founder</a></li>
 <li><a href="mailto:hello@corporatedoctor.in">Contact</a></li>
 <li><a href="#faq">FAQs</a></li></ul>
 </div>
@@ -2657,7 +2686,7 @@ sb.auth.onAuthStateChange((event, session) => {
       const value=button.dataset.careerFilter || '';
       const select=document.getElementById('cdJobCategoryFilter');
       if(select){ select.value=value; jobSearchState.category=value; lastJobRenderSignature=''; renderJobs(); }
-      document.getElementById('find-jobs')?.scrollIntoView({behavior:'smooth',block:'start'});
+      document.getElementById('vacancies')?.scrollIntoView({behavior:'smooth',block:'start'});
     }));
 
     document.getElementById('finderResetBtn')?.addEventListener('click',()=>{
@@ -2797,6 +2826,27 @@ sb.auth.onAuthStateChange((event, session) => {
          a second authentication system. */
       openAuthModal({type:'career_finder'});
     });
+  }
+})();
+</script>
+<script id="homepage-deep-link-handler">
+(function(){
+  const supportedHashes = new Set(['#founder','#vacancies']);
+  function openHomepageSection(){
+    const hash = window.location.hash.toLowerCase();
+    if(!supportedHashes.has(hash)) return;
+    const id = hash.slice(1);
+    const section = document.getElementById(id);
+    if(!section) return;
+    window.setTimeout(() => {
+      section.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 120);
+  }
+  window.addEventListener('hashchange', openHomepageSection);
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', openHomepageSection, {once:true});
+  } else {
+    openHomepageSection();
   }
 })();
 </script>
