@@ -103,7 +103,44 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdro
 document.addEventListener('DOMContentLoaded',()=>{
 const SUPABASE_URL='https://miyxnskyxsvtlbvxhfsl.supabase.co';
 const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1peXhuc2t5eHN2dGxidnhoZnNsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2MDQ3MTcsImV4cCI6MjEwMTE4MDcxN30.gUGnX_PnjtNnDVyNOyIniKHHUPn46bEpldTMclo2J8Q';
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+
+/* ===== Egress saver: cache public data in the browser for 1 hour ===== */
+const CD_CACHE_MS = 60 * 60 * 1000;
+async function cdCachedFetch(input, init = {}) {
+  const url = typeof input === 'string' ? input : (input && input.url) || String(input);
+  const method = (init.method || 'GET').toUpperCase();
+  const isPublic = /\/rest\/v1\/(vacancies|categories|courses)(\?|$)/.test(url);
+  if (method !== 'GET' || !isPublic || !('caches' in window)) return fetch(input, init);
+  const h = new Headers(init.headers || {});
+  const key = url + (url.includes('?') ? '&' : '?') + '_k=' + encodeURIComponent((h.get('accept') || '') + (h.get('prefer') || ''));
+  let cache;
+  try {
+    cache = await caches.open('cd-public-data-v1');
+    const hit = await cache.match(key);
+    if (hit && Date.now() - Number(hit.headers.get('x-saved-at')) < CD_CACHE_MS) return hit;
+  } catch (e) {}
+  const res = await fetch(input, init);
+  if (cache && res.status === 200) {
+    try {
+      const body = await res.clone().text();
+      const headers = new Headers({ 'content-type': res.headers.get('content-type') || 'application/json', 'x-saved-at': String(Date.now()) });
+      const range = res.headers.get('content-range');
+      if (range) headers.set('content-range', range);
+      await cache.put(key, new Response(body, { headers }));
+    } catch (e) {}
+  }
+  return res;
+}
+/* List columns only (no long description). Falls back if an optional column does not exist. */
+const CD_JOB_COLS = 'id,title,company,location,category_id,employment_type,application_link,posted_date,salary_range,experience_required,eligibility,work_mode,categories(name)';
+async function cdLoadVacancyList(client) {
+  let r = await client.from('vacancies').select(CD_JOB_COLS + ',is_verified').eq('is_active', true).order('posted_date', { ascending: false });
+  if (r.error) r = await client.from('vacancies').select(CD_JOB_COLS).eq('is_active', true).order('posted_date', { ascending: false });
+  if (r.error) r = await client.from('vacancies').select('*, categories(name)').eq('is_active', true).order('posted_date', { ascending: false });
+  return r;
+}
+
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{global:{fetch:cdCachedFetch},auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let currentUser=null,allJobs=[],filtered=[],page=1;const PAGE_SIZE=10;const state={q:'',career:'',qualification:'',experience:'',work:'',location:'',salary:'',sort:'newest'};const draftFilters={q:'',career:'',qualification:'',experience:'',work:'',location:'',salary:''};
 const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])),norm=v=>String(v??'').toLowerCase().trim();
 function ago(v){if(!v)return'Recently posted';const d=new Date(v);if(isNaN(d))return'Recently posted';const n=Math.max(0,Math.floor((Date.now()-d.getTime())/86400000));return n===0?'Today':n===1?'Yesterday':n+' days ago'}
@@ -114,7 +151,7 @@ function matches(j){const hay=norm([j.title,j.company,j.location,j.category,j.ty
 function sortJobs(list){const x=[...list];if(state.sort==='oldest')return x.sort((a,b)=>new Date(a.posted||0)-new Date(b.posted||0));if(state.sort==='salary-high')return x.sort((a,b)=>salaryValue(b.salary)-salaryValue(a.salary));if(state.sort==='salary-low')return x.sort((a,b)=>salaryValue(a.salary)-salaryValue(b.salary));return x.sort((a,b)=>new Date(b.posted||0)-new Date(a.posted||0))}
 function card(j){return`<article class="card"><div class="top"><div class="top-main"><h3>${esc(j.title||'Healthcare opportunity')}</h3><div class="company">${esc(j.company||'Employer')}</div><span class="verified">✓ ${j.verified?'Verified':'Curated'} by Corporate Doctor</span></div><span class="tag">${esc(j.category||'Healthcare')}</span></div><div class="meta"><span>📍 ${esc(j.location||'India')}</span><span>💼 ${esc(j.type||'Full-time')}</span>${j.workMode?`<span>🏠 ${esc(j.workMode)}</span>`:''}${j.experience?`<span>🎯 ${esc(j.experience)}</span>`:''}</div>${j.salary?`<div class="salary">${esc(j.salary)}</div>`:''}<div class="cardfoot"><span class="date">${esc(ago(j.posted))}</span><a class="view" href="${jobUrl(j)}" data-job-id="${esc(j.id)}">View Vacancy →</a></div></article>`}
 function render(){filtered=sortJobs(allJobs.filter(matches));const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));if(page>pages)page=pages;const slice=filtered.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);document.getElementById('count').innerHTML='<strong>Explore 100+ vacancies</strong>';document.getElementById('filterStatus').textContent=(state.q||state.career||state.qualification||state.experience||state.work||state.location||state.salary)?filtered.length+' matching opportunities':'Showing all opportunities';document.getElementById('jobs').innerHTML=slice.length?slice.map(card).join(''):'<div class="empty"><strong>No opportunities match your search.</strong>Try a broader keyword or clear a filter.</div>';const p=document.getElementById('pagination');p.innerHTML='';for(let i=1;i<=pages;i++){if(pages>8&&i>3&&i<pages-2&&Math.abs(i-page)>1){if(i===4)p.innerHTML+='<span>…</span>';continue}const b=document.createElement('button');b.type='button';b.className='page'+(i===page?' active':'');b.textContent=i;b.dataset.page=String(i);p.appendChild(b)}}
-async function loadJobs(){document.getElementById('jobs').innerHTML='<div class="loading js-loading-vacancies">Loading vacancies<span class="loading-dots">...</span></div>';const {data,error}=await sb.from('vacancies').select('*, categories(name)').eq('is_active',true).order('posted_date',{ascending:false});if(error){console.error(error);document.getElementById('jobs').innerHTML='<div class="empty"><strong>We could not load vacancies.</strong><br>Please try again.<br><button type="button" class="retry-jobs" id="retryJobs">Retry loading vacancies</button></div>';const retry=document.getElementById('retryJobs');if(retry)retry.addEventListener('click',loadJobs);return}allJobs=(data||[]).map(j=>({id:j.id,title:j.title,company:j.company,location:j.location,category:j.categories?.name||'General',type:j.employment_type,posted:j.posted_date,salary:j.salary_range||j.salary||j.ctc||j.compensation||'',experience:j.experience_required||j.experience||j.years_experience||'',eligibility:j.eligibility||j.qualification||j.qualifications||'',workMode:j.work_mode||j.work_type||j.mode||'',verified:!!j.is_verified}));const careers=[...new Set(allJobs.map(j=>j.category).filter(Boolean))].sort();document.getElementById('career').innerHTML='<option value="">All career areas</option>'+careers.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');render()}
+async function loadJobs(){document.getElementById('jobs').innerHTML='<div class="loading js-loading-vacancies">Loading vacancies<span class="loading-dots">...</span></div>';const {data,error}=await cdLoadVacancyList(sb);if(error){console.error(error);document.getElementById('jobs').innerHTML='<div class="empty"><strong>We could not load vacancies.</strong><br>Please try again.<br><button type="button" class="retry-jobs" id="retryJobs">Retry loading vacancies</button></div>';const retry=document.getElementById('retryJobs');if(retry)retry.addEventListener('click',loadJobs);return}allJobs=(data||[]).map(j=>({id:j.id,title:j.title,company:j.company,location:j.location,category:j.categories?.name||'General',type:j.employment_type,posted:j.posted_date,salary:j.salary_range||j.salary||j.ctc||j.compensation||'',experience:j.experience_required||j.experience||j.years_experience||'',eligibility:j.eligibility||j.qualification||j.qualifications||'',workMode:j.work_mode||j.work_type||j.mode||'',verified:!!j.is_verified}));const careers=[...new Set(allJobs.map(j=>j.category).filter(Boolean))].sort();document.getElementById('career').innerHTML='<option value="">All career areas</option>'+careers.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');render()}
 function showApp(){document.getElementById('appShell').classList.add('ready');loadJobs()}
 
 // Auth modal

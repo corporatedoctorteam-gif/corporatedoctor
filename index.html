@@ -1541,10 +1541,48 @@ const SUPABASE_URL = "https://miyxnskyxsvtlbvxhfsl.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1peXhuc2t5eHN2dGxidnhoZnNsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2MDQ3MTcsImV4cCI6MjEwMTE4MDcxN30.gUGnX_PnjtNnDVyNOyIniKHHUPn46bEpldTMclo2J8Q";
 
 
+
+/* ===== Egress saver: cache public data in the browser for 1 hour ===== */
+const CD_CACHE_MS = 60 * 60 * 1000;
+async function cdCachedFetch(input, init = {}) {
+  const url = typeof input === 'string' ? input : (input && input.url) || String(input);
+  const method = (init.method || 'GET').toUpperCase();
+  const isPublic = /\/rest\/v1\/(vacancies|categories|courses)(\?|$)/.test(url);
+  if (method !== 'GET' || !isPublic || !('caches' in window)) return fetch(input, init);
+  const h = new Headers(init.headers || {});
+  const key = url + (url.includes('?') ? '&' : '?') + '_k=' + encodeURIComponent((h.get('accept') || '') + (h.get('prefer') || ''));
+  let cache;
+  try {
+    cache = await caches.open('cd-public-data-v1');
+    const hit = await cache.match(key);
+    if (hit && Date.now() - Number(hit.headers.get('x-saved-at')) < CD_CACHE_MS) return hit;
+  } catch (e) {}
+  const res = await fetch(input, init);
+  if (cache && res.status === 200) {
+    try {
+      const body = await res.clone().text();
+      const headers = new Headers({ 'content-type': res.headers.get('content-type') || 'application/json', 'x-saved-at': String(Date.now()) });
+      const range = res.headers.get('content-range');
+      if (range) headers.set('content-range', range);
+      await cache.put(key, new Response(body, { headers }));
+    } catch (e) {}
+  }
+  return res;
+}
+/* List columns only (no long description). Falls back if an optional column does not exist. */
+const CD_JOB_COLS = 'id,title,company,location,category_id,employment_type,application_link,posted_date,salary_range,experience_required,eligibility,work_mode,categories(name)';
+async function cdLoadVacancyList(client) {
+  let r = await client.from('vacancies').select(CD_JOB_COLS + ',is_verified').eq('is_active', true).order('posted_date', { ascending: false });
+  if (r.error) r = await client.from('vacancies').select(CD_JOB_COLS).eq('is_active', true).order('posted_date', { ascending: false });
+  if (r.error) r = await client.from('vacancies').select('*, categories(name)').eq('is_active', true).order('posted_date', { ascending: false });
+  return r;
+}
+
 const sb = supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY,
   {
+    global: { fetch: cdCachedFetch },
     auth: {
       persistSession: true,
       autoRefreshToken: true,
@@ -1716,14 +1754,14 @@ async function loadData(){
   const [{ data: catData }, { data: courseData }, { data: jobData }] = await Promise.all([
     sb.from('categories').select('*').order('sort_order'),
     sb.from('courses').select('*'),
-    sb.from('vacancies').select('*, categories(name)').eq('is_active', true).order('posted_date', {ascending:false})
+    cdLoadVacancyList(sb)
   ]);
   categories = catData || [];
   courses = courseData || [];
   allJobs = (jobData || []).map(j => ({
     id: j.id, title: j.title, company: j.company, location: j.location,
     category_id: j.category_id, category: j.categories ? j.categories.name : 'General',
-    type: j.employment_type, link: j.application_link, posted: j.posted_date, desc: j.description,
+    type: j.employment_type, link: j.application_link, posted: j.posted_date, desc: j.description, // undefined until the job is opened
     salary: j.salary_range || j.salary || j.ctc || j.compensation || '',
     experience: j.experience_required || j.experience || j.years_experience || '',
     eligibility: j.eligibility || j.qualification || j.qualifications || '',
@@ -1940,6 +1978,17 @@ const jobDetailClose = document.getElementById('cdJobDetailClose');
 function openJobDetail(jobId){
   const job = allJobs.find(j => String(j.id) === String(jobId));
   if (!job || !jobDetailOverlay) return;
+  if (job.desc === undefined && !job._descLoading) {
+    // Fetch the long description only for the job that was opened
+    job._descLoading = true;
+    sb.from('vacancies').select('description').eq('id', job.id).maybeSingle()
+      .then(({ data }) => { job.desc = (data && data.description) || ''; })
+      .catch(() => { job.desc = ''; })
+      .finally(() => {
+        job._descLoading = false;
+        if (jobDetailOverlay && jobDetailOverlay.classList.contains('open')) openJobDetail(jobId);
+      });
+  }
 
   document.getElementById('cdJobDetailTitle').textContent = job.title || 'Healthcare opportunity';
   document.getElementById('cdJobDetailCompany').textContent = job.company || '';
