@@ -1569,12 +1569,13 @@ async function cdCachedFetch(input, init = {}) {
   }
   return res;
 }
-/* List columns only (no long description). Falls back if an optional column does not exist. */
+/* List columns only (no long description). */
 const CD_JOB_COLS = 'id,title,company,location,category_id,employment_type,application_link,posted_date,salary_range,experience_required,eligibility,work_mode,categories(name)';
-async function cdLoadVacancyList(client) {
-  let r = await client.from('vacancies').select(CD_JOB_COLS + ',is_verified').eq('is_active', true).order('posted_date', { ascending: false });
-  if (r.error) r = await client.from('vacancies').select(CD_JOB_COLS).eq('is_active', true).order('posted_date', { ascending: false });
-  if (r.error) r = await client.from('vacancies').select('*, categories(name)').eq('is_active', true).order('posted_date', { ascending: false });
+const CD_JOBS_PAGE_COLS = 'id,title,company,location,employment_type,posted_date,salary_range,experience_required,eligibility,work_mode,categories(name)';
+async function cdLoadVacancyList(client, limit, cols) {
+  const run = (c) => { let q = client.from('vacancies').select(c).eq('is_active', true).order('posted_date', { ascending: false }); return limit ? q.limit(limit) : q; };
+  let r = await run(cols || CD_JOB_COLS);
+  if (r.error) r = await run('*, categories(name)');
   return r;
 }
 
@@ -1754,7 +1755,7 @@ async function loadData(){
   const [{ data: catData }, { data: courseData }, { data: jobData }] = await Promise.all([
     sb.from('categories').select('*').order('sort_order'),
     sb.from('courses').select('*'),
-    cdLoadVacancyList(sb)
+    cdLoadVacancyList(sb, 10) // homepage only shows the newest 10
   ]);
   categories = catData || [];
   courses = courseData || [];
@@ -2458,7 +2459,7 @@ function updateAuthUI(){
 function populateJobCategoryFilter(){
   const select = document.getElementById('cdJobCategoryFilter');
   if (!select) return;
-  const names = [...new Set(allJobs.map(j => j.category).filter(Boolean))].sort();
+  const names = [...new Set([...(categories || []).map(c => c.name), ...allJobs.map(j => j.category)].filter(Boolean))].sort();
   select.innerHTML = '<option value="">All careers</option>' + names.map(name =>
     `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`
   ).join('');
